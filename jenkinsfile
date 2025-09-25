@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building...'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Testing...'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deploying...'
+            }
+        }
+        stage('New Example') {
+            steps {
+                echo 'This is my second example stage!'
+                sh 'echo "Hello from new stage" > newfile.txt'
+                sh 'cat newfile.txt'
+            }
+        }
+    }
+}
